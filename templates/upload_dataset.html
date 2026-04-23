@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Dataset — Cyber Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="scanline"></div>
+<div class="cyber-watermark">CYBER SENTINEL</div>
+
+<div class="container">
+
+    <div class="topbar">
+        <h2>Upload Dataset</h2>
+        <p>Bulk-import incident descriptions via CSV for automated analysis</p>
+        <div class="nav-links">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Import Incident Dataset</h3>
+
+        {% if message %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <label>CSV File</label>
+            <input type="file" name="file" accept=".csv" required>
+            <button type="submit">⬆ Upload and Analyze</button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

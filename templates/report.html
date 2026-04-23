@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analyze Incident — Cyber Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="scanline"></div>
+<div class="cyber-watermark">CYBER SENTINEL</div>
+
+<div class="container">
+
+    <div class="topbar">
+        <h2>Analyze Incident</h2>
+        <p>Enter a system incident description for automated threat analysis</p>
+        <div class="nav-links">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Incident Description</h3>
+        <form method="POST">
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the incident in detail... e.g. 'Multiple failed login attempts detected from IP 192.168.1.x'" required></textarea>
+            <button type="submit">▶ Analyze Incident</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="card">
+        <h3 class="section-title">Analysis Result</h3>
+        <div class="report-item">
+            <p><strong>Description</strong> {{ result.description }}</p>
+            <p><strong>Predicted Type</strong> {{ result.predicted_type }}</p>
+            <p><strong>Severity</strong> {{ result.severity }}</p>
+            <p><strong>Recommendation</strong> {{ result.recommendation }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+</body>
+</html>

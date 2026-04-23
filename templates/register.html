@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register — Cyber Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="scanline"></div>
+
+<div class="auth-wrap">
+    <div class="auth-box">
+        <div class="auth-logo">⬡ CYBER SENTINEL</div>
+        <div class="auth-subtitle">// CREATE SECURE ACCOUNT //</div>
+
+        <h2>Register</h2>
+
+        {% if message %}
+            <div class="alert alert-error">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Choose a username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Choose a strong password" required>
+
+            <button type="submit">▶ Create Account</button>
+        </form>
+
+        <div class="auth-link">
+            <a href="/login">Already have an account? Login</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

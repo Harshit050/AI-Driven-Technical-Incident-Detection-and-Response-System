@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard — Cyber Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="scanline"></div>
+<div class="cyber-watermark">CYBER SENTINEL</div>
+
+<div class="container">
+
+    <div class="topbar">
+        <h2>Welcome, {{ username }}</h2>
+        <p>Technical Incident Management Dashboard</p>
+
+        <div class="nav-links">
+            <a href="/report">⊕ Analyze Incident</a>
+            <a href="/upload_dataset">⬆ Upload Dataset</a>
+            <a href="/admin">⚙ Admin Panel</a>
+            <a href="/logout">⊗ Logout</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Analytics Overview</h3>
+        <div class="grid">
+            <div class="metric-card">
+                <h3>Total Incidents</h3>
+                <p>{{ total_reports }}</p>
+            </div>
+            <div class="metric-card">
+                <h3>High Severity</h3>
+                <p>{{ high_reports }}</p>
+            </div>
+            <div class="metric-card">
+                <h3>Critical</h3>
+                <p>{{ critical_reports }}</p>
+            </div>
+            <div class="metric-card">
+                <h3>Failed Logins</h3>
+                <p>{{ failed_logins }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Incident Analysis History</h3>
+
+        {% if reports %}
+            {% for report in reports %}
+                <div class="report-item">
+                    <p><strong>ID</strong> #{{ report[0] }}</p>
+                    <p><strong>Description</strong> {{ report[1] }}</p>
+                    <p><strong>Predicted Type</strong> {{ report[2] }}</p>
+                    <p><strong>Severity</strong> {{ report[3] }}</p>
+                    <p><strong>Recommendation</strong> {{ report[4] }}</p>
+
+                    {% if report[5] == "New" %}
+                        <span class="status-badge status-new">● New</span>
+                    {% elif report[5] == "Under Investigation" %}
+                        <span class="status-badge status-investigation">◑ Under Investigation</span>
+                    {% elif report[5] == "Resolved" %}
+                        <span class="status-badge status-resolved">✓ Resolved</span>
+                    {% else %}
+                        <span class="status-badge status-new">● {{ report[5] }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-text">// No incidents analyzed yet. //</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Recent Login Attempts</h3>
+
+        {% if attempts %}
+            {% for attempt in attempts %}
+                <div class="report-item">
+                    <p><strong>User</strong> {{ attempt[0] }}</p>
+                    <p><strong>Status</strong> {{ attempt[1] }}</p>
+                    <p><strong>Time</strong> {{ attempt[2] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-text">// No login attempts recorded. //</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>

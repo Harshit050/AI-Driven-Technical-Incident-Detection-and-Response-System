@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel — Cyber Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="scanline"></div>
+<div class="cyber-watermark">CYBER SENTINEL</div>
+
+<div class="container">
+
+    <div class="topbar">
+        <h2>Admin Panel</h2>
+        <p>Manage incidents and user account status</p>
+        <div class="nav-links">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">All Incident Reports</h3>
+
+        {% if all_reports %}
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Description</th>
+                        <th>Type</th>
+                        <th>Severity</th>
+                        <th>Recommendation</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                    {% for report in all_reports %}
+                    <tr>
+                        <td>#{{ report[0] }}</td>
+                        <td>{{ report[1] }}</td>
+                        <td>{{ report[2] }}</td>
+                        <td>{{ report[3] }}</td>
+                        <td>{{ report[4] }}</td>
+                        <td>{{ report[5] }}</td>
+                        <td>
+                            {% if report[6] == "New" %}
+                                <span class="status-badge status-new">● New</span>
+                            {% elif report[6] == "Under Investigation" %}
+                                <span class="status-badge status-investigation">◑ Investigating</span>
+                            {% elif report[6] == "Resolved" %}
+                                <span class="status-badge status-resolved">✓ Resolved</span>
+                            {% else %}
+                                <span class="status-badge status-new">{{ report[6] }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form class="small-form" method="POST" action="/update_status/{{ report[0] }}">
+                                <select name="status">
+                                    <option value="New">New</option>
+                                    <option value="Under Investigation">Under Investigation</option>
+                                    <option value="Resolved">Resolved</option>
+                                </select>
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% else %}
+            <p class="empty-text">// No reports found. //</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">User Account Status</h3>
+
+        {% if all_users %}
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Username</th>
+                        <th>Account Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                    {% for user in all_users %}
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td>
+                            {% if user[1] == 1 %}
+                                <span class="status-badge status-investigation">⚠ Locked</span>
+                            {% else %}
+                                <span class="status-badge status-resolved">✓ Active</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user[1] == 1 %}
+                                <form class="small-form" method="POST" action="/unlock_user/{{ user[0] }}">
+                                    <button type="submit">Unlock User</button>
+                                </form>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% else %}
+            <p class="empty-text">// No users found. //</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>
